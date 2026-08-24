@@ -1,0 +1,16 @@
+services:
+
+  catalog-db:
+    image: postgres:17
+    container_name: minicommmerce-catalog-db
+    environment:
+      POSTGRES_DB: CatalogDb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - catalog-db-data:/var/lib/postgresql/data
+
+volumes:
+  catalog-db-data:
