@@ -12,5 +12,18 @@ services:
     volumes:
       - catalog-db-data:/var/lib/postgresql/data
 
+  orders-db:
+    image: postgres:17
+    container_name: minicommerce-orders-db
+    environment:
+      POSTGRES_DB: OrdersDb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - orders-db-data:/var/lib/postgresql/data
+
 volumes:
-  catalog-db-data:
+   catalog-db-data:
+   orders-db-data: 
