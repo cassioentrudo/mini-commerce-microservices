@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using MiniCommerce.Orders.Api.Data;
 using MiniCommerce.Orders.Api.DTOs;
 using MiniCommerce.Orders.Api.Entities;
+using MiniCommerce.Orders.Api.Messaging.Events;
 using MiniCommerce.Orders.Api.Services;
 
 namespace MiniCommerce.Orders.Api.Controllers
@@ -20,10 +21,13 @@ namespace MiniCommerce.Orders.Api.Controllers
 
         private readonly CatalogService _catalogService;
 
-        public OrdersController(OrderDbContext context, CatalogService catalogService)
+        private readonly RabbitMqPublisher _rabbitMqPublisher;
+
+        public OrdersController(OrderDbContext context, CatalogService catalogService, RabbitMqPublisher rabbitMqPublisher)
         {
             _context = context;
             _catalogService = catalogService;
+            _rabbitMqPublisher = rabbitMqPublisher;
         }
 
         [HttpGet]
@@ -75,6 +79,21 @@ namespace MiniCommerce.Orders.Api.Controllers
             _context.Orders.Add(order);
 
             await _context.SaveChangesAsync();
+
+            var orderCreatedEvent = new OrderCreatedEvent
+            {
+                OrderId = order.Id,
+                CustomerId = order.CustomerId,
+                CreatedAt = order.CreatedAt,
+                Items = order.Items.Select(item => new OrderCreatedItem
+                {
+                    ProductId = item.ProductId,
+                    Quantity = item.Quantity,
+                    UnitPrice = item.UnitPrice
+                }).ToList()
+            };
+
+            await _rabbitMqPublisher.PublishAsync(orderCreatedEvent);
 
             return CreatedAtAction(nameof(GetOrderById), new { id = order.Id }, order);
         }
