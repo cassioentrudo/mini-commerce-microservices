@@ -6,6 +6,8 @@
 
         public Guid CustomerId { get; set; }
 
+        public string CustomerEmail { get; set; } = string.Empty;
+
         public DateTime CreatedAt { get; set; }
 
         public List<OrderCreatedItem> Items { get; set; } = new();

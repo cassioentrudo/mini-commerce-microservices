@@ -14,6 +14,11 @@ builder.Services.AddHttpClient<CatalogService>(client =>
     client.BaseAddress = new Uri("http://localhost:5235/");
 });
 
+builder.Services.AddHttpClient<CustomerService>(client =>
+{
+    client.BaseAddress = new Uri("http://localhost:5156/");
+});
+
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddSingleton<RabbitMqPublisher>();

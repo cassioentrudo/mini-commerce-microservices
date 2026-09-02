@@ -21,12 +21,15 @@ namespace MiniCommerce.Orders.Api.Controllers
 
         private readonly CatalogService _catalogService;
 
+        private readonly CustomerService _customerService;
+
         private readonly RabbitMqPublisher _rabbitMqPublisher;
 
-        public OrdersController(OrderDbContext context, CatalogService catalogService, RabbitMqPublisher rabbitMqPublisher)
+        public OrdersController(OrderDbContext context, CatalogService catalogService, CustomerService customerService, RabbitMqPublisher rabbitMqPublisher)
         {
             _context = context;
             _catalogService = catalogService;
+            _customerService = customerService;
             _rabbitMqPublisher = rabbitMqPublisher;
         }
 
@@ -80,11 +83,16 @@ namespace MiniCommerce.Orders.Api.Controllers
 
             await _context.SaveChangesAsync();
 
+            var customer = await _customerService.GetCustomerAsync(order.CustomerId);
+            if (customer == null)
+                return NotFound("Customer not found.");
+
             var orderCreatedEvent = new OrderCreatedEvent
             {
                 OrderId = order.Id,
                 CustomerId = order.CustomerId,
                 CreatedAt = order.CreatedAt,
+                CustomerEmail = customer.Email,
                 Items = order.Items.Select(item => new OrderCreatedItem
                 {
                     ProductId = item.ProductId,
