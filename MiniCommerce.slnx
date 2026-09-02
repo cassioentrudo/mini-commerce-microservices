@@ -6,6 +6,9 @@
   <Folder Name="/Services/Catalog/">
     <Project Path="MiniCommerce.Catalog.Api/MiniCommerce.Catalog.Api.csproj" />
   </Folder>
+  <Folder Name="/Services/Customers/">
+    <Project Path="MiniCommerce.Customers.Api/MiniCommerce.Customers.Api.csproj" Id="b7e0c790-4e30-49c4-b289-4276f3d0cc50" />
+  </Folder>
   <Folder Name="/Services/Orders/">
     <Project Path="MiniCommerce.Orders.Api/MiniCommerce.Orders.Api.csproj" Id="2925d59f-4504-4d36-81c4-39ab38032766" />
   </Folder>

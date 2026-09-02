@@ -23,6 +23,18 @@ services:
       - "5433:5432"
     volumes:
       - orders-db-data:/var/lib/postgresql/data
+
+  customers-db:
+    image: postgres:17
+    container_name: minicommerce-customers-db
+    environment:
+      POSTGRES_DB: CustomersDb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5434:5432"
+    volumes:
+      - customers-db-data:/var/lib/postgresql/data
  
   rabbitmq:
     image: rabbitmq:4-management
@@ -37,4 +49,5 @@ services:
 
 volumes:
    catalog-db-data:
-   orders-db-data: 
+   orders-db-data:
+   customers-db-data:
