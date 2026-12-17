@@ -3,6 +3,9 @@
     <File Path="docker-compose.yml" />
   </Folder>
   <Folder Name="/Services/" />
+  <Folder Name="/Services/ApiGatewway/">
+    <Project Path="MiniCommerce.ApiGateway/MiniCommerce.ApiGateway.csproj" Id="68966042-9eed-44ff-8abf-32a7e9f35b78" />
+  </Folder>
   <Folder Name="/Services/Catalog/">
     <Project Path="MiniCommerce.Catalog.Api/MiniCommerce.Catalog.Api.csproj" />
   </Folder>
